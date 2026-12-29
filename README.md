@@ -6,6 +6,7 @@
 
 | ディレクトリ | ツール |
 |---|---|
+| `ghostty/` | Ghostty |
 | `nvim/` | Neovim (LazyVim) |
 | `tmux/` | tmux |
 | `vscode/` | Visual Studio Code |
@@ -20,6 +21,22 @@
 git clone <this-repo> ~/dotfiles
 cd ~/dotfiles
 ```
+
+---
+
+### Ghostty
+
+設定ファイル: `~/.config/ghostty/config.ghostty`
+
+```bash
+# macOS / Linux
+mkdir -p ~/.config/ghostty
+ln -sf ~/dotfiles/ghostty/config.ghostty ~/.config/ghostty/config.ghostty
+```
+
+> macOS では自動生成されたひな形が優先されるため、退避が必要。
+
+詳細は [ghostty/README.md](ghostty/README.md) を参照。
 
 ---
 

@@ -1,0 +1,13 @@
+# 見た目
+theme = TokyoNight Storm
+font-size = 14
+
+# 半透明とぼかし
+background-opacity = 0.75
+background-blur = 0
+
+# クリップボード: マウスで選択した時点でコピー
+copy-on-select = clipboard
+
+# SSH 先に Ghostty の terminfo を自動導入し、失敗時は xterm-256color を使う
+shell-integration-features = ssh-env,ssh-terminfo
