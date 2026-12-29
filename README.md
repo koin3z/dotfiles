@@ -113,10 +113,8 @@ ln -sf ~/dotfiles/wezterm/keybinds.lua ~/.config/wezterm/keybinds.lua
 設定ディレクトリ: `~/.config/zellij/`
 
 ```bash
-mkdir -p ~/.config/zellij/layouts
+mkdir -p ~/.config/zellij
 ln -sf ~/dotfiles/zellij/config.kdl ~/.config/zellij/config.kdl
-ln -sf ~/dotfiles/zellij/layouts/no-layout.kdl ~/.config/zellij/layouts/no-layout.kdl
-ln -sf ~/dotfiles/zellij/layouts/web-dev.kdl ~/.config/zellij/layouts/web-dev.kdl
 ```
 
 詳細は [zellij/README.md](zellij/README.md) を参照。

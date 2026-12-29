@@ -9,33 +9,34 @@
 ## セットアップ
 
 ```bash
-mkdir -p ~/.config/zellij/layouts
+mkdir -p ~/.config/zellij
 ln -sf ~/dotfiles/zellij/config.kdl ~/.config/zellij/config.kdl
-ln -sf ~/dotfiles/zellij/layouts/no-layout.kdl ~/.config/zellij/layouts/no-layout.kdl
-ln -sf ~/dotfiles/zellij/layouts/web-dev.kdl ~/.config/zellij/layouts/web-dev.kdl
-```
-
-## ファイル構成
-
-```
-zellij/
-├── config.kdl             # メイン設定 (キーバインド・テーマ・プラグイン)
-└── layouts/
-    ├── no-layout.kdl      # タブバーのみのシンプルレイアウト
-    └── web-dev.kdl        # Web 開発用レイアウト
 ```
 
 ## カスタマイズ内容
 
-### テーマ
+`config.kdl` には既定値から変えるものだけを書く。
 
-`tokyo-night` テーマを使用 (Neovim・WezTerm と統一)。
+| 設定 | 値 | 説明 |
+|---|---|---|
+| `theme` | `tokyo-night-storm` | カラーテーマ (Ghostty・Neovim と統一) |
+| `show_startup_tips` | `false` | 起動時のヒントを非表示 |
 
-### キーバインド
+既定値は次のコマンドで確認できる。
 
-デフォルトキーバインドを全クリア (`clear-defaults=true`) し、vi キーバインドベースで再定義。
+```bash
+zellij setup --dump-config
+```
 
-#### モード切り替え (常時有効)
+## キーバインド
+
+Zellij 組み込みの `default` プリセットをそのまま使う。以下はよく使うものの抜粋。全体は次のコマンドで確認できる。
+
+```bash
+zellij setup --dump-keybinds default
+```
+
+### モード切り替え (常時有効)
 
 | キー | モード |
 |---|---|
@@ -49,7 +50,7 @@ zellij/
 | `Ctrl g` | Locked モード (入力をそのままシェルへ渡す) |
 | `Enter` / `Esc` | Normal モードに戻る |
 
-#### 常時有効なキー (locked モード以外)
+### 常時有効なキー (locked モード以外)
 
 | キー | 動作 |
 |---|---|
@@ -59,7 +60,7 @@ zellij/
 | `Alt [` / `Alt ]` | スワップレイアウトの前後切り替え |
 | `Ctrl q` | Zellij を終了 |
 
-#### Pane モード (`Ctrl p`)
+### Pane モード (`Ctrl p`)
 
 | キー | 動作 |
 |---|---|
@@ -70,11 +71,11 @@ zellij/
 | `f` | フォーカスをフルスクリーン切り替え |
 | `z` | ペインフレームの表示切り替え |
 | `e` | フローティング / 埋め込みの切り替え |
-| `w` | フローティングペイン一覧の切り替え |
+| `w` | フローティングペインの表示切り替え |
 | `x` | 現在のペインを閉じる |
 | `c` | ペイン名を変更 |
 
-#### Tab モード (`Ctrl t`)
+### Tab モード (`Ctrl t`)
 
 | キー | 動作 |
 |---|---|
@@ -85,7 +86,7 @@ zellij/
 | `x` | 現在のタブを閉じる |
 | `r` | タブ名を変更 |
 
-#### Tmux 互換モード (`Ctrl b`)
+### Tmux 互換モード (`Ctrl b`)
 
 | キー | 動作 |
 |---|---|
@@ -97,34 +98,3 @@ zellij/
 | `c` | 新規タブを開く |
 | `[` | Scroll モードへ移行 |
 | `d` | セッションをデタッチ |
-
-### その他の設定
-
-- `show_startup_tips false` — 起動時のヒントを非表示
-
-## レイアウト
-
-### no-layout.kdl
-
-タブバーと 1 つのペインのみのシンプルなレイアウト。
-
-```bash
-zellij --layout no-layout
-```
-
-### web-dev.kdl
-
-Web 開発向けの 3 ペイン構成。
-
-```
-┌──────────────────────┬─────────────────┐
-│                      │ server          │
-│  editor (60%)        │ (npm run dev)   │
-│                      ├─────────────────┤
-│                      │ terminal        │
-└──────────────────────┴─────────────────┘
-```
-
-```bash
-zellij --layout web-dev
-```
