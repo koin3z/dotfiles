@@ -11,10 +11,20 @@
 ## セットアップ
 
 ```bash
-ln -sf ~/dotfiles/nvim ~/.config/nvim
+# macOS: 本体と LazyVim が使うツール
+brew install neovim ripgrep fd lazygit tree-sitter-cli
+
+# macOS / Linux
+ln -s ~/dotfiles/nvim ~/.config/nvim
 ```
 
+> `~/.config/nvim` が既にある場合は、先に退避しておく。
+
 Neovim を起動すると LazyVim が自動でプラグインをインストールする。
+
+## プラグインの更新
+
+`:Lazy sync` で更新し、変更された `lazy-lock.json` をコミットする。`:Lazy restore` で `lazy-lock.json` のバージョンに戻せる。
 
 ## ファイル構成
 
@@ -22,6 +32,7 @@ Neovim を起動すると LazyVim が自動でプラグインをインストー�
 nvim/
 ├── init.lua                  # エントリポイント
 ├── lazyvim.json              # LazyVim の有効化 extras
+├── lazy-lock.json            # プラグインのバージョン固定
 ├── lua/
 │   ├── config/
 │   │   ├── lazy.lua          # lazy.nvim の初期化
@@ -37,14 +48,14 @@ nvim/
 
 ## カスタマイズ内容
 
-### クリップボード (init.lua)
+### クリップボード (lua/config/options.lua)
 
-OSC 52 を使ってリモート環境 (SSH 先など) からもシステムクリップボードにコピーできるように設定。
+ヤンク・ペーストは常にシステムクリップボードを使う (`clipboard = "unnamedplus"`)。
 
-```lua
-vim.g.clipboard = { name = 'OSC 52', ... }
-vim.opt.clipboard = "unnamedplus"
-```
+| 環境 | 方式 |
+|---|---|
+| ローカル | Neovim が自動検出するツール (macOS は `pbcopy` / `pbpaste`) |
+| SSH 接続時 | OSC 52 で手元の端末のクリップボードと連携 |
 
 ### カラースキーム (lua/plugins/colorscheme.lua)
 

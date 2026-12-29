@@ -46,7 +46,7 @@ ln -sf ~/dotfiles/ghostty/config.ghostty ~/.config/ghostty/config.ghostty
 
 ```bash
 # macOS / Linux
-ln -sf ~/dotfiles/nvim ~/.config/nvim
+ln -s ~/dotfiles/nvim ~/.config/nvim
 ```
 
 詳細は [nvim/README.md](nvim/README.md) を参照。
