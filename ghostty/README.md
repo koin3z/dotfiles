@@ -28,7 +28,7 @@ mv ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty{,.bak}
 |---|---|---|
 | `theme` | `TokyoNight Storm` | カラーテーマ (Neovim と統一) |
 | `font-size` | `14` | フォントサイズ |
-| `background-opacity` | `0.65` | ウィンドウ背景の不透明度 (65%) |
+| `background-opacity` | `0.85` | ウィンドウ背景の不透明度 (85%) |
 | `background-blur` | `0` | 背景ぼかしなし |
 | `copy-on-select` | `clipboard` | マウスで選択した時点でシステムのクリップボードにコピー |
 | `shell-integration-features` | `ssh-env,ssh-terminfo` | SSH 先に terminfo を自動導入し、失敗時は `xterm-256color` を使用 |
