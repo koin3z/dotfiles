@@ -19,7 +19,7 @@ ln -sf ~/dotfiles/zellij/config.kdl ~/.config/zellij/config.kdl
 
 | 設定 | 値 | 説明 |
 |---|---|---|
-| `theme` | `tokyo-night-storm` | カラーテーマ (Ghostty・Neovim と統一) |
+| `theme` | `tokyo-night-storm-custom` | カラーテーマ (Ghostty・Neovim と統一)。内蔵の `tokyo-night-storm` から選択範囲の背景色だけ変更し、`config.kdl` 内で定義 |
 | `show_startup_tips` | `false` | 起動時のヒントを非表示 |
 
 既定値は次のコマンドで確認できる。
