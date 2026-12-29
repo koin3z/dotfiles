@@ -3,7 +3,7 @@ theme = TokyoNight Storm
 font-size = 14
 
 # 半透明とぼかし
-background-opacity = 0.75
+background-opacity = 0.85
 background-blur = 0
 
 # クリップボード: マウスで選択した時点でコピー
